@@ -1,7 +1,7 @@
-# Network Intrusion Detection Using Ensemble Machine Learning Algorithms
+# Network Intrusion Detection using Machine Learning
 
-> **🌍 This README is available in both English and Turkish.**
-> **🌍 Bu README dosyası hem İngilizce hem de Türkçe olarak hazırlanmıştır.**
+> 🇹🇷 Türkçe açıklama aşağıdadır.
+> 🇬🇧 English description is provided first.
 
 ---
 
@@ -9,114 +9,99 @@
 
 ## Overview
 
-This project presents a machine learning-based network intrusion detection system using the **CICIDS2017** dataset. The primary objective is to compare the performance of different ensemble learning algorithms for detecting various types of cyber attacks.
+This project implements a Machine Learning based Network Intrusion Detection System (NIDS) using the CICIDS2017 dataset.
 
-The project follows a complete machine learning workflow, including:
+The project includes the complete workflow from data exploration and preprocessing to model training, evaluation, and comparison of multiple machine learning algorithms.
 
-* Exploratory Data Analysis (EDA)
-* Data preprocessing
-* Model training
-* Model evaluation
-* Performance comparison
-* Results reporting
+---
+
+## Dataset
+
+Dataset used:
+
+- CICIDS2017
+
+Since the dataset is very large, it is **not included** in this repository.
+
+Please download the original dataset and place the CSV files inside the `data/` directory before running the notebooks.
 
 ---
 
 ## Project Structure
 
 ```
-CICIDS2017_Project
+network-intrusion-detection-ml/
 │
 ├── data/
-│   ├── Original CICIDS2017 CSV files
-│   └── cicids2017_sampled.csv
-│
-├── processed/
-│   ├── X_train.csv
-│   ├── X_test.csv
-│   ├── y_train.csv
-│   ├── y_test.csv
-│   └── model_results.csv
-│
 ├── notebooks/
 │   ├── 01_EDA.ipynb
 │   ├── 02_Preprocessing.ipynb
-│   ├── 03_Modeling.ipynb
+│   ├── 03_Models.ipynb
 │   └── 04_Results_Report.ipynb
 │
+├── processed/
+│   └── model_results.csv
+│
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+└── .gitignore
 ```
 
 ---
 
-## Dataset
+## Workflow
 
-The project uses the **CICIDS2017** dataset containing normal network traffic and multiple cyber attack types.
-
-To reduce memory usage during development, a **20% stratified sample** of the original dataset was created while preserving the original class distribution.
+1. Exploratory Data Analysis (EDA)
+2. Data Cleaning & Preprocessing
+3. Feature Encoding
+4. Model Training
+5. Model Evaluation
+6. Performance Comparison
 
 ---
 
 ## Machine Learning Models
 
-The following ensemble learning algorithms were evaluated:
-
-* Random Forest
-* Extra Trees
-* AdaBoost
-* Gradient Boosting*
-* XGBoost
-* LightGBM
-* CatBoost
-* Voting Classifier
-
-> *Gradient Boosting could not be fully evaluated because of the large dataset size and long training time.*
+- Random Forest
+- Extra Trees
+- AdaBoost
+- Gradient Boosting
+- XGBoost
+- LightGBM
+- CatBoost
+- Voting Classifier
 
 ---
 
-## Performance Summary
+## Model Performance
 
-| Algorithm         |   Accuracy |
-| ----------------- | ---------: |
-| XGBoost           | **0.9983** |
-| Voting Classifier |     0.9983 |
-| Random Forest     |     0.9982 |
-| Extra Trees       |     0.9978 |
-| CatBoost          |     0.9976 |
-| AdaBoost          |     0.9155 |
-| LightGBM          |     0.7886 |
-
----
-
-## Technologies
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Scikit-learn
-* XGBoost
-* LightGBM
-* CatBoost
-* Jupyter Notebook
+| Model | Accuracy |
+|--------|----------|
+| Random Forest | 99.83% |
+| Extra Trees | 99.78% |
+| AdaBoost | 91.55% |
+| Gradient Boosting | Not Completed |
+| XGBoost | 99.83% |
+| LightGBM | 78.86% |
+| CatBoost | 99.76% |
+| Voting Classifier | 99.83% |
 
 ---
 
-## Running the Project
+## Requirements
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
 
 Run the notebooks in the following order:
 
 1. 01_EDA.ipynb
 2. 02_Preprocessing.ipynb
-3. 03_Modeling.ipynb
+3. 03_Models.ipynb
 4. 04_Results_Report.ipynb
-
----
-
-## Results
-
-Among the evaluated models, **XGBoost** achieved the highest overall performance, closely followed by the **Voting Classifier**, **Random Forest**, and **Extra Trees**. The results demonstrate that ensemble learning methods are highly effective for network intrusion detection on the CICIDS2017 dataset.
 
 ---
 
@@ -124,101 +109,56 @@ Among the evaluated models, **XGBoost** achieved the highest overall performance
 
 ## Proje Hakkında
 
-Bu proje, **CICIDS2017** veri seti kullanılarak geliştirilen makine öğrenmesi tabanlı bir ağ saldırı tespit sistemidir. Projenin temel amacı, farklı ensemble öğrenme algoritmalarının siber saldırıları tespit etme performanslarını karşılaştırmaktır.
+Bu proje, CICIDS2017 veri seti kullanılarak geliştirilmiş Makine Öğrenmesi tabanlı bir Ağ Saldırı Tespit Sistemi (Network Intrusion Detection System - NIDS) uygulamasıdır.
 
-Proje aşağıdaki aşamalardan oluşmaktadır:
-
-* Keşifsel Veri Analizi (EDA)
-* Veri ön işleme
-* Model eğitimi
-* Model değerlendirmesi
-* Algoritma karşılaştırması
-* Sonuçların raporlanması
+Projede veri analizi, ön işleme, model eğitimi, performans değerlendirmesi ve farklı makine öğrenmesi algoritmalarının karşılaştırılması gerçekleştirilmiştir.
 
 ---
 
-## Klasör Yapısı
+## Kullanılan Veri Seti
 
-```
-CICIDS2017_Project
-│
-├── data/
-├── processed/
-├── notebooks/
-├── README.md
-└── requirements.txt
-```
+- CICIDS2017
 
----
+Veri seti büyük boyutlu olduğu için GitHub deposuna eklenmemiştir.
 
-## Veri Seti
-
-Projede normal ağ trafiği ve farklı saldırı türlerini içeren **CICIDS2017** veri seti kullanılmıştır.
-
-Bellek kullanımını azaltmak amacıyla sınıf dağılımı korunarak veri setinin **%20'lik stratified örneklemi** oluşturulmuştur.
+Notebookları çalıştırmadan önce orijinal CSV dosyalarını `data/` klasörüne eklemeniz gerekmektedir.
 
 ---
 
 ## Kullanılan Algoritmalar
 
-* Random Forest
-* Extra Trees
-* AdaBoost
-* Gradient Boosting
-* XGBoost
-* LightGBM
-* CatBoost
-* Voting Classifier
+- Random Forest
+- Extra Trees
+- AdaBoost
+- Gradient Boosting
+- XGBoost
+- LightGBM
+- CatBoost
+- Voting Classifier
 
 ---
 
-## Performans Özeti
+## Sonuçlar
 
-| Algoritma         |   Accuracy |
-| ----------------- | ---------: |
-| XGBoost           | **0.9983** |
-| Voting Classifier |     0.9983 |
-| Random Forest     |     0.9982 |
-| Extra Trees       |     0.9978 |
-| CatBoost          |     0.9976 |
-| AdaBoost          |     0.9155 |
-| LightGBM          |     0.7886 |
+En başarılı modeller:
+
+- XGBoost
+- Voting Classifier
+- Random Forest
+
+Bu modeller yaklaşık **%99.8 doğruluk (Accuracy)** elde etmiştir.
 
 ---
 
-## Kullanılan Teknolojiler
+## Kurulum
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Scikit-learn
-* XGBoost
-* LightGBM
-* CatBoost
-* Jupyter Notebook
+```bash
+pip install -r requirements.txt
+```
 
----
-
-## Çalıştırma Sırası
-
-Notebook dosyalarını aşağıdaki sırayla çalıştırınız:
+Notebookları aşağıdaki sırayla çalıştırınız:
 
 1. 01_EDA.ipynb
 2. 02_Preprocessing.ipynb
-3. 03_Modeling.ipynb
+3. 03_Models.ipynb
 4. 04_Results_Report.ipynb
-
----
-
-## Sonuç
-
-Yapılan deneyler sonucunda **XGBoost** en yüksek performansı göstermiştir. Voting Classifier, Random Forest ve Extra Trees algoritmaları da oldukça başarılı sonuçlar üretmiştir. Elde edilen bulgular, ensemble öğrenme yöntemlerinin ağ saldırılarının tespitinde etkili çözümler sunduğunu göstermektedir.
-
----
-
-## License / Lisans
-
-This project was developed for educational and research purposes.
-
-Bu proje eğitim ve araştırma amaçlı geliştirilmiştir.
